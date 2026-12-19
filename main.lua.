@@ -1,8 +1,7 @@
-
---====================================================
+-- ==========================================
 -- SQUARI SCRIPTS 1.0
--- SERVER BROWSER
---====================================================
+-- SERVER BROWSER (FIXED & COMPLETE)
+-- ==========================================
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -17,16 +16,16 @@ local PlayerGui = Player:WaitForChild("PlayerGui")
 
 -- CLEAN OLD GUI
 pcall(function()
-    local old = PlayerGui:FindFirstChild("SquariScripts")
-    if old then old:Destroy() end
+	local old = PlayerGui:FindFirstChild("SquariScripts")
+	if old then old:Destroy() end
 end)
 
 -- COLORS
-local PURPLE = Color3.fromRGB(35, 20, 55)
-local DARK = Color3.fromRGB(13, 10, 20)
-local GOLD = Color3.fromRGB(220, 175, 85)
-local WHITE = Color3.fromRGB(240, 235, 245)
-local RED = Color3.fromRGB(220, 75, 75)
+local PURPLE = Color3.fromRGB(35, 25, 55)
+local DARK = Color3.fromRGB(18, 15, 30)
+local GOLD = Color3.fromRGB(255, 175, 65)
+local WHITE = Color3.fromRGB(235, 235, 245)
+local RED = Color3.fromRGB(255, 75, 75)
 local GREEN = Color3.fromRGB(90, 210, 130)
 
 -- GUI ROOT
@@ -38,471 +37,352 @@ Gui.DisplayOrder = 999
 Gui.Parent = PlayerGui
 
 local function create(class, props, parent)
-    local obj = Instance.new(class)
-    for k, v in pairs(props) do
-        obj[k] = v
-    end
-    obj.Parent = parent
-    return obj
+	local obj = Instance.new(class)
+	for k, v in pairs(props) do
+		obj[k] = v
+	end
+	obj.Parent = parent
+	return obj
 end
 
 local function corner(parent, radius)
-    create("UICorner", {
-        CornerRadius = UDim.new(0, radius)
-    }, parent)
+	create("UICorner", {
+		CornerRadius = UDim.new(0, radius)
+	}, parent)
 end
 
 local function stroke(parent, color, thickness)
-    create("UIStroke", {
-        Color = color,
-        Thickness = thickness
-    }, parent)
+	create("UIStroke", {
+		Color = color,
+		Thickness = thickness
+	}, parent)
 end
 
 local function button(parent, text, size, position)
-    local b = create("TextButton", {
-        Size = size,
-        Position = position,
-        BackgroundColor3 = PURPLE,
-        Text = text,
-        TextColor3 = WHITE,
-        TextSize = 14,
-        Font = Enum.Font.GothamBold,
-        AutoButtonColor = true
-    }, parent)
-    corner(b, 7)
-    stroke(b, GOLD, 1)
-    return b
+	local b = create("TextButton", {
+		Size = size,
+		Position = position,
+		BackgroundColor3 = PURPLE,
+		Text = text,
+		TextColor3 = WHITE,
+		TextSize = 14,
+		Font = Enum.Font.GothamBold,
+		AutoButtonColor = true
+	}, parent)
+	corner(b, 7)
+	stroke(b, GOLD, 1)
+	return b
 end
 
+-- ==========================================
 -- LOADING SCREEN
+-- ==========================================
 local Loading = create("Frame", {
-    Size = UDim2.fromScale(1, 1),
-    BackgroundColor3 = DARK,
-    BorderSizePixel = 0
+	Size = UDim2.fromScale(1, 1),
+	BackgroundColor3 = DARK,
+	BorderSizePixel = 0
 }, Gui)
 
-local LoadTitle = create("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 45),
-    Position = UDim2.new(0, 0, 0.34, 0),
-    BackgroundTransparency = 1,
-    Text = "🔨 SQUARI SCRIPTS",
-    TextColor3 = GOLD,
-    TextSize = 25,
-    Font = Enum.Font.GothamBold
+create("TextLabel", {
+	Size = UDim2.new(1, 0, 0, 50),
+	Position = UDim2.new(0, 0, 0.35, 0),
+	BackgroundTransparency = 1,
+	Text = "SQUARI SCRIPTS",
+	TextColor3 = GOLD,
+	TextSize = 26,
+	Font = Enum.Font.GothamBold
 }, Loading)
 
-local LoadVersion = create("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 25),
-    Position = UDim2.new(0, 0, 0.34, 42),
-    BackgroundTransparency = 1,
-    Text = "VERSION 1.0",
-    TextColor3 = WHITE,
-    TextSize = 12,
-    Font = Enum.Font.Gotham
+create("TextLabel", {
+	Size = UDim2.new(1, 0, 0, 25),
+	Position = UDim2.new(0, 0, 0.35, 42),
+	BackgroundTransparency = 1,
+	Text = "VERSION 1.0",
+	TextColor3 = WHITE,
+	TextSize = 12,
+	Font = Enum.Font.Gotham
 }, Loading)
 
 local BarBack = create("Frame", {
-    Size = UDim2.fromOffset(230, 6),
-    Position = UDim2.new(0.5, -115, 0.56, 0),
-    BackgroundColor3 = PURPLE,
-    BorderSizePixel = 0
+	Size = UDim2.fromOffset(230, 8),
+	Position = UDim2.new(0.5, -115, 0.56, 0),
+	BackgroundColor3 = PURPLE,
+	BorderSizePixel = 0
 }, Loading)
-corner(BarBack, 5)
+corner(BarBack, 4)
 
 local Bar = create("Frame", {
-    Size = UDim2.fromScale(0, 1),
-    BackgroundColor3 = GOLD,
-    BorderSizePixel = 0
+	Size = UDim2.fromScale(0, 1),
+	BackgroundColor3 = GOLD,
+	BorderSizePixel = 0
 }, BarBack)
-corner(Bar, 5)
+corner(Bar, 4)
 
 local LoadStatus = create("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 25),
-    Position = UDim2.new(0, 0, 0.59, 0),
-    BackgroundTransparency = 1,
-    Text = "Initializing...",
-    TextColor3 = WHITE,
-    TextSize = 12,
-    Font = Enum.Font.Gotham
+	Size = UDim2.new(1, 0, 0, 25),
+	Position = UDim2.new(0, 0, 0.59, 6),
+	BackgroundTransparency = 1,
+	Text = "Initializing...",
+	TextColor3 = WHITE,
+	TextSize = 12,
+	Font = Enum.Font.Gotham
 }, Loading)
 
--- MAIN WINDOW
+-- ==========================================
+-- MAIN WINDOW (FIXED CENTER)
+-- ==========================================
 local Window = create("Frame", {
-    Size = UDim2.fromOffset(410, 330),
-    Position = UDim2.new(0.5, -205, 0.5, -165),
-    BackgroundColor3 = DARK,
-    BorderSizePixel = 0,
-    Visible = false
+	Size = UDim2.fromOffset(330, 390),
+	Position = UDim2.new(0.5, -165, 0.5, -195),
+	BackgroundColor3 = DARK,
+	BorderSizePixel = 0,
+	Visible = false
 }, Gui)
 corner(Window, 12)
 stroke(Window, GOLD, 1.5)
 
 local Header = create("Frame", {
-    Size = UDim2.new(1, 0, 0, 43),
-    BackgroundColor3 = PURPLE,
-    BorderSizePixel = 0
+	Size = UDim2.new(1, 0, 0, 34),
+	BackgroundColor3 = PURPLE,
+	BorderSizePixel = 0
 }, Window)
 corner(Header, 10)
 
 create("TextLabel", {
-    Size = UDim2.new(1, -55, 1, 0),
-    Position = UDim2.fromOffset(14, 0),
-    BackgroundTransparency = 1,
-    Text = "🔨 SQUARI SCRIPTS",
-    TextColor3 = GOLD,
-    TextSize = 17,
-    Font = Enum.Font.GothamBold,
-    TextXAlignment = Enum.TextXAlignment.Left
+	Size = UDim2.new(1, -50, 1, 0),
+	Position = UDim2.fromOffset(12, 0),
+	BackgroundTransparency = 1,
+	Text = "SQUARI SCRIPTS // HOPPER",
+	TextColor3 = GOLD,
+	TextSize = 15,
+	Font = Enum.Font.GothamBold,
+	TextXAlignment = Enum.TextXAlignment.Left
 }, Header)
 
-local Minimize = button(
-    Header,
-    "_",
-    UDim2.fromOffset(30, 27),
-    UDim2.new(1, -39, 0, 8)
-)
+local Minimize = button(Header, "-", UDim2.fromOffset(24, 24), UDim2.new(1, -30, 0, 5))
 
-local PlaceBox = create("TextBox", {
-    Size = UDim2.new(1, -24, 0, 32),
-    Position = UDim2.fromOffset(12, 55),
-    BackgroundColor3 = PURPLE,
-    Text = tostring(game.PlaceId),
-    PlaceholderText = "Place ID",
-    TextColor3 = WHITE,
-    PlaceholderColor3 = WHITE,
-    TextSize = 13,
-    Font = Enum.Font.Gotham,
-    ClearTextOnFocus = false
+-- ==========================================
+-- TOP CONTROLS (ПО МАКЕТУ)
+-- ==========================================
+local CurrentJobId = (game.JobId ~= "" and game.JobId) or "Studio / Local"
+
+local CurrentJobBtn = create("TextButton", {
+	Size = UDim2.fromOffset(195, 30),
+	Position = UDim2.fromOffset(12, 42),
+	BackgroundColor3 = PURPLE,
+	Text = "ID: " .. string.sub(CurrentJobId, 1, 18) .. "...",
+	TextColor3 = WHITE,
+	TextSize = 12,
+	Font = Enum.Font.Gotham,
+	AutoButtonColor = true
 }, Window)
-corner(PlaceBox, 6)
+corner(CurrentJobBtn, 6)
+stroke(CurrentJobBtn, GOLD, 1)
 
-local Search = button(
-    Window,
-    "SEARCH",
-    UDim2.fromOffset(180, 32),
-    UDim2.fromOffset(12, 96)
-)
+local SearchBtn = button(Window, "ПОИСК", UDim2.fromOffset(195, 34), UDim2.fromOffset(12, 78))
+SearchBtn.TextColor3 = GOLD
+SearchBtn.TextSize = 15
 
-local Refresh = button(
-    Window,
-    "↪️",
-    UDim2.fromOffset(45, 32),
-    UDim2.fromOffset(201, 96)
-)
-
-local Sort = button(
-    Window,
-    "ASC",
-    UDim2.fromOffset(140, 32),
-    UDim2.fromOffset(258, 96)
-)
+local AscBtn = button(Window, "ASC", UDim2.fromOffset(50, 70), UDim2.fromOffset(214, 42))
+local DescBtn = button(Window, "DC", UDim2.fromOffset(50, 70), UDim2.fromOffset(268, 42))
 
 local Status = create("TextLabel", {
-    Size = UDim2.new(1, -24, 0, 23),
-    Position = UDim2.fromOffset(12, 135),
-    BackgroundTransparency = 1,
-    Text = "Ready",
-    TextColor3 = GREEN,
-    TextSize = 12,
-    Font = Enum.Font.Gotham,
-    TextXAlignment = Enum.TextXAlignment.Left
+	Size = UDim2.new(1, -24, 0, 18),
+	Position = UDim2.fromOffset(12, 117),
+	BackgroundTransparency = 1,
+	Text = "Ready",
+	TextColor3 = GREEN,
+	TextSize = 12,
+	Font = Enum.Font.Gotham,
+	TextXAlignment = Enum.TextXAlignment.Left
 }, Window)
 
+local function setStatus(text, color)
+	Status.Text = text
+	Status.TextColor3 = color or WHITE
+end
+
+CurrentJobBtn.MouseButton1Click:Connect(function()
+	if setclipboard then
+		setclipboard(CurrentJobId)
+		setStatus("Current Server ID copied!", GOLD)
+	else
+		setStatus("Clipboard not supported", RED)
+	end
+end)
+
+-- ==========================================
+-- SERVER LIST
+-- ==========================================
 local ServerList = create("ScrollingFrame", {
-    Size = UDim2.new(1, -24, 0, 135),
-    Position = UDim2.fromOffset(12, 160),
-    BackgroundColor3 = PURPLE,
-    BorderSizePixel = 0,
-    ScrollBarThickness = 4,
-    CanvasSize = UDim2.new(0, 0, 0, 0)
+	Size = UDim2.new(1, -24, 0, 202),
+	Position = UDim2.fromOffset(12, 138),
+	BackgroundColor3 = PURPLE,
+	BorderSizePixel = 0,
+	ScrollBarThickness = 4,
+	ScrollBarImageColor3 = GOLD,
+	CanvasSize = UDim2.new(0, 0, 0, 0)
 }, Window)
-corner(ServerList, 7)
+corner(ServerList, 8)
+stroke(ServerList, GOLD, 1)
+
+create("UIPadding", {
+	PaddingTop = UDim.new(0, 6),
+	PaddingBottom = UDim.new(0, 6),
+	PaddingLeft = UDim.new(0, 6),
+	PaddingRight = UDim.new(0, 6)
+}, ServerList)
 
 local ListLayout = create("UIListLayout", {
-    Padding = UDim.new(0, 5),
-    SortOrder = Enum.SortOrder.LayoutOrder
+	Padding = UDim.new(0, 8),
+	SortOrder = Enum.SortOrder.LayoutOrder
 }, ServerList)
 
 ListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-    ServerList.CanvasSize = UDim2.new(
-        0, 0, 0, ListLayout.AbsoluteContentSize.Y + 8
-    )
+	ServerList.CanvasSize = UDim2.new(0, 0, 0, ListLayout.AbsoluteContentSize.Y + 12)
 end)
 
-local NextPage = button(
-    Window,
-    "NEXT PAGE",
-    UDim2.fromOffset(120, 25),
-    UDim2.new(1, -132, 1, -32)
-)
+local NextPageBtn = button(Window, "NEXT PAGE", UDim2.fromOffset(130, 30), UDim2.new(0.5, -65, 1, -38))
 
--- MINIMIZED ICON
-local Mini = button(
-    Gui,
-    "🔨",
-    UDim2.fromOffset(48, 48),
-    UDim2.new(0, 20, 0.5, -24)
-)
+-- ==========================================
+-- MINIMIZED ICON (DRAGGABLE)
+-- ==========================================
+local Mini = button(Gui, "S", UDim2.fromOffset(44, 44), UDim2.new(0, 20, 0.5, -22))
 Mini.Visible = false
 Mini.TextSize = 22
-corner(Mini, 24)
+Mini.TextColor3 = GOLD
+corner(Mini, 22)
 
-local function setStatus(text, color)
-    Status.Text = text
-    Status.TextColor3 = color or WHITE
-end
-
--- MINIMIZE / RESTORE
 Minimize.MouseButton1Click:Connect(function()
-    Window.Visible = false
-    Mini.Visible = true
+	Window.Visible = false
+	Mini.Visible = true
 end)
 
 Mini.MouseButton1Click:Connect(function()
-    Mini.Visible = false
-    Window.Visible = true
+	Mini.Visible = false
+	Window.Visible = true
 end)
 
--- DRAG MINI ICON
 do
-    local dragging = false
-    local dragInput
-    local startPosition
-    local startPointer
+	local dragging = false
+	local startPos
+	local startPointer
 
-    Mini.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.Touch
-        or input.UserInputType == Enum.UserInputType.MouseButton1 then
-            dragging = true
-            dragInput = input
-            startPosition = Mini.Position
-            startPointer = input.Position
-        end
-    end)
+	Mini.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			dragging = true
+			startPos = Mini.Position
+			startPointer = input.Position
+		end
+	end)
 
-    UIS.InputChanged:Connect(function(input)
-        if not dragging then return end
+	UIS.InputChanged:Connect(function(input)
+		if not dragging then return end
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseMovement then
+			local delta = input.Position - startPointer
+			Mini.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
+		end
+	end)
 
-        if input.UserInputType == Enum.UserInputType.Touch
-        or input.UserInputType == Enum.UserInputType.MouseMovement then
-            local delta = input.Position - startPointer
-            Mini.Position = UDim2.new(
-                startPosition.X.Scale,
-                startPosition.X.Offset + delta.X,
-                startPosition.Y.Scale,
-                startPosition.Y.Offset + delta.Y
-            )
-        end
-    end)
-
-    UIS.InputEnded:Connect(function(input)
-        if input == dragInput then
-            dragging = false
-            dragInput = nil
-        end
-    end)
+	UIS.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			dragging = false
+		end
+	end)
 end
 
--- SERVER BROWSER
-local servers = {}
+-- ==========================================
+-- SERVER BROWSER LOGIC & API
+-- ==========================================
 local cursor = nil
 local sortOrder = "Asc"
 local busy = false
 local lastSearch = 0
-local cooldown = 60
+local cooldown = 10
+
+local function updateSortVisuals()
+	if sortOrder == "Asc" then
+		AscBtn.TextColor3 = GOLD
+		DescBtn.TextColor3 = WHITE
+	else
+		DescBtn.TextColor3 = GOLD
+		AscBtn.TextColor3 = WHITE
+	end
+end
+updateSortVisuals()
 
 local function getRequest(url)
-    local requestFunction =
-        (syn and syn.request)
-        or http_request
-        or request
-        or (fluxus and fluxus.request)
+	local requestFunction = (syn and syn.request) or http_request or request or (fluxus and fluxus.request)
+	if requestFunction then
+		local ok, response = pcall(function()
+			return requestFunction({
+				Url = url,
+				Method = "GET"
+			})
+		end)
+		if ok and response and response.Body then
+			return response.Body
+		end
+	end
+	local ok, res = pcall(function()
+		return game:HttpGet(url)
+	end)
+	return ok and res or nil
+end
 
-    if requestFunction then
-        local response = requestFunction({
-            Url = url,
-            Method = "GET"
-        })
-
-        if response and response.Body then
-            return response.Body
-        end
-    end
-
-    return game:HttpGet(url)
+local function postRequest(url, bodyData)
+	local requestFunction = (syn and syn.request) or http_request or request or (fluxus and fluxus.request)
+	if not requestFunction then return nil end
+	local ok, response = pcall(function()
+		return requestFunction({
+			Url = url,
+			Method = "POST",
+			Headers = {
+				["Content-Type"] = "application/json"
+			},
+			Body = HttpService:JSONEncode(bodyData)
+		})
+	end)
+	if ok and response and response.Body then
+		return response.Body
+	end
+	return nil
 end
 
 local function clearServers()
-    for _, child in ipairs(ServerList:GetChildren()) do
-        if child:IsA("Frame") then
-            child:Destroy()
-        end
-    end
+	for _, child in ipairs(ServerList:GetChildren()) do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
 end
 
-local function addServer(server)
-    local row = create("Frame", {
-        Size = UDim2.new(1, -10, 0, 43),
-        BackgroundColor3 = DARK,
-        BorderSizePixel = 0
-    }, ServerList)
-    corner(row, 6)
+local function loadPlayerAvatars(tokens, imageLabels)
+	if not tokens or #tokens == 0 then return end
+	task.spawn(function()
+		local batch = {}
+		for i = 1, math.min(3, #tokens) do
+			table.insert(batch, {
+				requestId = tostring(i),
+				token = tokens[i],
+				type = "AvatarHeadShot",
+				size = "150x150",
+				format = "Png"
+			})
+		end
 
-    create("TextLabel", {
-        Size = UDim2.new(0.65, 0, 1, 0),
-        Position = UDim2.fromOffset(9, 0),
-        BackgroundTransparency = 1,
-        Text = "Players: " .. tostring(server.playing)
-            .. "/" .. tostring(server.maxPlayers),
-        TextColor3 = WHITE,
-        TextSize = 12,
-        Font = Enum.Font.Gotham,
-        TextXAlignment = Enum.TextXAlignment.Left
-    }, row)
+		local thumbUrl = "https://" .. "https://roblox.com"
+		local raw = postRequest(thumbUrl, batch)
+		if not raw then return end
 
-    local join = button(
-        row,
-        "JOIN",
-        UDim2.fromOffset(75, 29),
-        UDim2.new(1, -84, 0, 7)
-    )
+		local ok, decoded = pcall(function()
+			return HttpService:JSONDecode(raw)
+		end)
+		if not ok or not decoded or not decoded.data then return end
 
-    join.MouseButton1Click:Connect(function()
-        setStatus("Joining server...", GOLD)
-
-        local ok, err = pcall(function()
-            TeleportService:TeleportToPlaceInstance(
-                tonumber(PlaceBox.Text),
-                server.id,
-                Player
-            )
-        end)
-
-        if not ok then
-            setStatus("Join failed: " .. tostring(err), RED)
-        end
-    end)
-end
-
-local function searchServers(isNextPage)
-    if busy then return end
-
-    if not isNextPage then
-        local remaining = cooldown - (os.clock() - lastSearch)
-        if remaining > 0 then
-            setStatus(
-                "Wait " .. math.ceil(remaining) .. " seconds",
-                RED
-            )
-            return
-        end
-        lastSearch = os.clock()
-        cursor = nil
-        clearServers()
-    end
-
-    busy = true
-    setStatus("Searching servers...", GOLD)
-
-    task.spawn(function()
-        local ok, result = pcall(function()
-            local placeId = tonumber(PlaceBox.Text)
-            assert(placeId, "Invalid Place ID")
-
-            local url =
-                "https://games.roblox.com/v1/games/"
-                .. placeId
-                .. "/servers/Public?sortOrder="
-                .. sortOrder
-                .. "&limit=100&excludeFullGames=true"
-
-            if isNextPage and cursor then
-                url = url .. "&cursor=" .. HttpService:UrlEncode(cursor)
-            end
-
-            local body = getRequest(url)
-            return HttpService:JSONDecode(body)
-        end)
-
-        if not ok then
-            setStatus("Search failed: " .. tostring(result), RED)
-            busy = false
-            return
-        end
-
-        servers = result.data or {}
-        cursor = result.nextPageCursor
-
-        for _, server in ipairs(servers) do
-            addServer(server)
-        end
-
-        setStatus(
-            "Found " .. tostring(#servers) .. " servers",
-            GREEN
-        )
-
-        busy = false
-    end)
-end
-
-Search.MouseButton1Click:Connect(function()
-    searchServers(false)
-end)
-
-Refresh.MouseButton1Click:Connect(function()
-    searchServers(false)
-end)
-
-Sort.MouseButton1Click:Connect(function()
-    if sortOrder == "Asc" then
-        sortOrder = "Desc"
-        Sort.Text = "DESC"
-    else
-        sortOrder = "Asc"
-        Sort.Text = "ASC"
-    end
-end)
-
-NextPage.MouseButton1Click:Connect(function()
-    if cursor then
-        searchServers(true)
-    else
-        setStatus("No more pages", RED)
-    end
-end)
-
--- LOADING ANIMATION
-task.spawn(function()
-    local messages = {
-        "Initializing...",
-        "Preparing interface...",
-        "Loading server browser...",
-        "Almost ready...",
-        "Complete!"
-    }
-
-    for i = 1, 5 do
-        LoadStatus.Text = messages[i]
-
-        TweenService:Create(
-            Bar,
-            TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-            {Size = UDim2.fromScale(i / 5, 1)}
-        ):Play()
-
-        task.wait(1)
-    end
-
-    local fade = TweenService:Create(
-        Loading,
-        TweenInfo.new(0.35),
-        {BackgroundTransparency = 1}
-    )
-    fade:Play()
-    task.wait(0.4)
-
-    Loading:Destroy()
-    Window.Visible = true
-end)
+		for _, item in ipairs(decoded.data) do
